@@ -9,16 +9,16 @@ Ein GitHub-Actions-Workflow holt täglich neue Paper zu Knowledge Graphs und Ont
 ## Neueste Paper
 
 <!-- PAPERS:START -->
-- **[CAUSA: Tracing Uncertainty Requirements to Source Revisions in Multi-Model Architectures](https://arxiv.org/abs/2612.28661)** – Johannes Mäkelburg, Maribel Acosta (2026-12-17)
-- **[GlassVM: Negotiated and Bounded Experimental Evidence for Heterogeneous Virtual Machines](https://arxiv.org/abs/2612.20952)** – Simone Cirillo (2026-12-13)
-- **[Data-Aware Inductive Miner (Extended Version)](https://arxiv.org/abs/2612.11704)** – Margarida Ferreira, Inês Lynce, Ruben Martins et al. (2026-12-07)
-- **[DecisionDiff: Versioned Change Control for AI-Influenced Conference Decisions](https://arxiv.org/abs/2612.06879)** – Md Manjurul Ahsan, Nishat Sarker, Azmine Toushik Wasi et al. (2026-12-04)
-- **[Creating Synthetic Event Logs With Business Process Simulations](https://arxiv.org/abs/2612.02218)** – Nicholas Saloufakos, Karla Giacinti Mora, Christian Muise et al. (2026-12-01)
-- **[Knowledge Graph-Guided Temporal Behavior Interpretation with a Local LLM Agent in Smart Homes](https://arxiv.org/abs/2611.35363)** – Tianle Hu, Hong Chen, Yenjou Wang (2026-11-26)
-- **[Collaborative Language Models for Semantic IoT Data Processing: Validation through Zero-Shot Human Activity Recognition](https://arxiv.org/abs/2611.33411)** – Mohsen Shirali, Kean Ooi, Anna Knab et al. (2026-11-24)
-- **[On the Creation of Object-Centric Event Logs from Patient Journeys](https://arxiv.org/abs/2611.33074)** – Saimir Bala, Neven Borak, Maximilian König et al. (2026-11-24)
-- **[Leveraging Fast Healthcare Interoperability Resources (FHIR) for the Exchange of Wearable Inertial Sensor Data: Design and Development Study](https://arxiv.org/abs/2611.30956)** – Gabriela Ciortuz, Joshua Wiedekopf, Hannes Ulrich et al. (2026-11-23)
-- **[Predicting Process-Level Behavior: A Benchmarking Study](https://arxiv.org/abs/2611.24425)** – Michael Grohs, Lukas Kirchdorfer, Jana-Rebecca Rehse (2026-11-18)
+- **[Enhancing 3D Medical MLLM via Reverse Chain-of-Thought Reasoning](https://arxiv.org/abs/2612.28370)** – Weiwei Cao, Jianqin Liu, Shiyuan Ma et al. (2026-12-17) · _Knowledge Graph, LLM_
+- **[BioScout: Agentic Evidence Navigation for Biomedical Knowledge Graph Link Prediction](https://arxiv.org/abs/2612.20542)** – Pengcheng Wu, Jiahua Rao, Yuedong Yang (2026-12-13) · _Knowledge Graph, LLM_
+- **[Predicting the Unexpected: Importance Surprises in Scholarly Knowledge Graphs](https://arxiv.org/abs/2612.17916)** – Seojun Heo, Doyoung Heo (2026-12-11) · _Knowledge Graph, Ontologie, Literatur & SLR_
+- **[Analyzing and Clarifying Software Change Intentions via Project Asset Dependency Mining](https://arxiv.org/abs/2612.02053)** – Yingtao Fang, Zhi Jin, Tiankuo Zhao et al. (2026-12-01) · _Knowledge Graph, LLM_
+- **[Hybridizing Large Language Models and Ontologies for the Automated Generation of XR Learning Scenarios](https://arxiv.org/abs/2612.01304)** – Gabrielle Caneval, Alex Gabriel (2026-12-01) · _Knowledge Graph, Ontologie, LLM_
+- **[Knowledge Graph-Guided Temporal Behavior Interpretation with a Local LLM Agent in Smart Homes](https://arxiv.org/abs/2611.35363)** – Tianle Hu, Hong Chen, Yenjou Wang (2026-11-26) · _Knowledge Graph, LLM, Process Mining_
+- **[AeroPoint: Agentic AI for Intent-Driven Point Cloud Inspection in UAV-Edge Systems](https://arxiv.org/abs/2611.31671)** – Reza Farahani, Zoha Azimi, Naser Hossein Motlagh et al. (2026-11-23) · _Knowledge Graph, LLM_
+- **[Coherence by Construction: Synthesizing CTI Knowledge Graphs and the Formal Limits of Coherence Validation](https://arxiv.org/abs/2611.26717)** – Tanzimul Alam Fahim, Mohammad Arif Hossain (2026-11-19) · _Knowledge Graph, LLM_
+- **[Verifiable Logic in Medical LLMs: A Critical Review of Agentic Clinical Reasoning Optimization and Neuro-Symbolic Grounding](https://arxiv.org/abs/2611.25898)** – Youssef ElNahas, Adel Ammar, Soumaya Chaffar et al. (2026-11-19) · _Knowledge Graph, Ontologie, LLM_
+- **[LSP-RAG: Latent Scoring Perspectives for Knowledge Graph Retrieval-Augmented Generation](https://arxiv.org/abs/2611.25229)** – Haochen Liu, Guanghui Min, Song Wang et al. (2026-11-18) · _Knowledge Graph, LLM_
 <!-- PAPERS:END -->
 
 ## Einrichten
