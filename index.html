@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process-Mining-Paper des Tages</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --muted: #6a6a64;
+    --border: #e4e3dc;
+    --accent: #3b4cca;
+    --accent-soft: #e8eafb;
+    --new: #1f7a4d;
+    --new-soft: #dff3e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514;
+      --surface: #1e1e1c;
+      --text: #ecebe5;
+      --muted: #9b9a92;
+      --border: #333330;
+      --accent: #8d9bff;
+      --accent-soft: #272a4a;
+      --new: #6fd3a0;
+      --new-soft: #1c3a2c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: .95rem; }
+  .label {
+    font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 8px; font-weight: 600;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px; margin: 0 0 12px;
+  }
+  .card h3 { font-size: 1.05rem; line-height: 1.35; margin: 6px 0 4px; }
+  .card a { color: inherit; text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .featured { border-color: var(--accent); padding: 20px 22px; margin-bottom: 8px; }
+  .featured h3 { font-size: 1.3rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); }
+  .badge { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 9px; font-weight: 600; }
+  .badge.new { background: var(--new-soft); color: var(--new); }
+  .authors { color: var(--muted); font-size: .9rem; margin: 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
+  details p { margin: 8px 0 0; font-size: .93rem; }
+  .links { margin-top: 10px; display: flex; gap: 14px; font-size: .88rem; }
+  .links a { color: var(--accent); }
+  .links a:hover { text-decoration: underline; }
+  .tools { display: flex; gap: 10px; margin: 24px 0 14px; }
+  input[type=search] {
+    flex: 1; padding: 10px 14px; font: inherit; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  }
+  button {
+    font: inherit; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  input:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .state { color: var(--muted); padding: 24px 0; text-align: center; }
+  #more { display: block; margin: 16px auto 0; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .8rem; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Process-Mining-Paper des Tages</h1>
+  <p class="sub" id="sub">Lade Daten …</p>
+
+  <div id="featured"></div>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Suchen in Titel, Autoren, Abstract …" aria-label="Suche">
+    <button id="random" type="button">Zufälliges Paper</button>
+  </div>
+
+  <div id="list"></div>
+  <button id="more" type="button" hidden>Mehr anzeigen</button>
+
+  <footer>
+    Daten von arXiv, täglich per GitHub Actions aktualisiert.
+    Thank you to arXiv for use of its open access interoperability.
+  </footer>
+</main>
+
+<script>
+(() => {
+  const PAGE_SIZE = 20;
+  const NEW_DAYS = 7;
+  const state = { all: [], filtered: [], shown: 0 };
+  const $ = (id) => document.getElementById(id);
+
+  // Elemente werden nur über textContent befüllt, damit fremde Daten nie als HTML interpretiert werden.
+  function el(tag, attrs = {}, ...kids) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) {
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else node.setAttribute(key, value);
+    }
+    for (const kid of kids) if (kid) node.append(kid);
+    return node;
+  }
+
+  const safeUrl = (u) => (typeof u === "string" && u.startsWith("https://") ? u : "#");
+  const fmtDate = (iso) => new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const isNew = (p) => p.first_seen && (Date.now() - Date.parse(p.first_seen)) < NEW_DAYS * 864e5;
+
+  function authorsLine(p) {
+    const a = p.authors || [];
+    return a.slice(0, 4).join(", ") + (a.length > 4 ? " et al." : "");
+  }
+
+  function card(p, featured = false) {
+    const meta = el("div", { class: "meta" });
+    if (p.category) meta.append(el("span", { class: "badge", text: p.category }));
+    if (isNew(p)) meta.append(el("span", { class: "badge new", text: "neu" }));
+    meta.append(el("span", { text: fmtDate(p.published) }));
+
+    const title = el("h3", {}, el("a", { href: safeUrl(p.url), target: "_blank", rel: "noopener", text: p.title }));
+    const details = el("details", {}, el("summary", { text: "Abstract" }), el("p", { text: p.summary }));
+    if (featured) details.open = true;
+    const links = el("div", { class: "links" },
+      el("a", { href: safeUrl(p.url), target: "_blank", rel: "noopener", text: "arXiv-Seite" }),
+      el("a", { href: safeUrl(p.pdf), target: "_blank", rel: "noopener", text: "PDF" }));
+
+    return el("article", { class: featured ? "card featured" : "card" },
+      meta, title, el("p", { class: "authors", text: authorsLine(p) }), details, links);
+  }
+
+  function showFeatured(p) {
+    const box = $("featured");
+    box.replaceChildren();
+    if (!p) return;
+    box.append(el("p", { class: "label", text: "Neuestes Paper" }), card(p, true));
+  }
+
+  function renderList(reset) {
+    const list = $("list");
+    if (reset) { list.replaceChildren(); state.shown = 0; }
+    const next = state.filtered.slice(state.shown, state.shown + PAGE_SIZE);
+    for (const p of next) list.append(card(p));
+    state.shown += next.length;
+    $("more").hidden = state.shown >= state.filtered.length;
+    if (reset && !state.filtered.length) {
+      list.append(el("p", { class: "state", text: state.all.length ? "Keine Treffer." : "Noch keine Paper geladen. Starte den Workflow einmal manuell im Actions-Tab." }));
+    }
+  }
+
+  function applyFilter() {
+    const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+    state.filtered = state.all.filter((p) => {
+      const hay = `${p.title} ${(p.authors || []).join(" ")} ${p.summary}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    renderList(true);
+  }
+
+  async function init() {
+    try {
+      const res = await fetch("data/papers.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      state.all = (await res.json()).papers || [];
+    } catch (err) {
+      $("sub").textContent = "Daten konnten nicht geladen werden. Lokal bitte über „python3 -m http.server“ öffnen, nicht per Doppelklick.";
+      return;
+    }
+    const lastSeen = state.all.map((p) => p.first_seen).filter(Boolean).sort().pop();
+    $("sub").textContent = state.all.length
+      ? `${state.all.length} Paper aus arXiv${lastSeen ? ", zuletzt aktualisiert am " + fmtDate(lastSeen) : ""}`
+      : "Noch keine Daten.";
+    showFeatured(state.all[0]);
+    applyFilter();
+  }
+
+  $("q").addEventListener("input", applyFilter);
+  $("more").addEventListener("click", () => renderList(false));
+  $("random").addEventListener("click", () => {
+    if (!state.all.length) return;
+    showFeatured(state.all[Math.floor(Math.random() * state.all.length)]);
+    $("featured").firstChild.textContent = "Zufälliges Paper";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>

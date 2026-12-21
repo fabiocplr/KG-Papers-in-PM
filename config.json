@@ -1,0 +1,10 @@
+{
+  "max_results_per_query": 50,
+  "queries": [
+    "all:\"process mining\"",
+    "all:\"predictive process monitoring\"",
+    "all:\"conformance checking\"",
+    "all:\"event log\" AND all:\"knowledge graph\"",
+    "all:\"object-centric\" AND all:\"event log\""
+  ]
+}
