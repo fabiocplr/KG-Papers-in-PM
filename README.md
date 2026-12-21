@@ -25,12 +25,6 @@ Falls der Commit-Schritt mit „Permission denied" scheitert: **Settings → Act
 - **Uhrzeit:** `cron` in `.github/workflows/daily.yml` (die Zeit ist UTC).
 - **Menge beim ersten Lauf:** `max_results_per_query` in `config.json`.
 
-## Wie das mit den Commits funktioniert
-
-- Es wird **nur committet, wenn es neue Paper gibt**. Ohne neue Paper gibt es keinen Commit, die Aktivität spiegelt also echte Arbeit des Workflows wider.
-- Als Autor wird deine GitHub-noreply-Adresse (`ID+NAME@users.noreply.github.com`) verwendet. Dadurch zählen die Commits in deinem Contribution-Graph, ohne dass deine echte Mail-Adresse im Repo steht. Das gilt für Repos, die dir persönlich gehören. Bei einer Organisation musst du Name und Mail im Workflow selbst eintragen.
-- Cron-Workflows laufen nur auf dem Default-Branch. GitHub deaktiviert sie in öffentlichen Repos nach 60 Tagen ohne Repo-Aktivität. Dann im Actions-Tab wieder aktivieren.
-
 ## Lokal testen
 
 ```bash
