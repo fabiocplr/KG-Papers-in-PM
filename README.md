@@ -1,3 +1,5 @@
+KI-generiert!
+
 # Process-Mining-Paper des Tages
 
 Ein GitHub-Actions-Workflow holt täglich neue Paper zu Process Mining von arXiv, speichert sie in `data/papers.json`, aktualisiert diese README und veröffentlicht eine kleine Suchseite über GitHub Pages.
@@ -39,3 +41,4 @@ python -m http.server                  # dann http://localhost:8000 öffnen
 ```
 
 Daten von arXiv. Thank you to arXiv for use of its open access interoperability.
+Dieses Repo wurde von CLAUDE generiert.
