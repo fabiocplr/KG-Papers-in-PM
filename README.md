@@ -24,7 +24,7 @@ Ein GitHub-Actions-Workflow holt täglich neue Paper zu Process Mining von arXiv
 1. Neues **öffentliches** Repo auf GitHub anlegen und alle Dateien aus diesem Ordner hochladen (Branch `main`).
 2. Im Repo unter **Settings → Pages → Build and deployment → Source** den Eintrag **GitHub Actions** wählen.
 3. Im Tab **Actions** den Workflow **Daily paper digest** öffnen und **Run workflow** drücken. Der erste Lauf holt bis zu 50 Paper pro Suchanfrage.
-4. Nach ein bis zwei Minuten ist die Seite unter `https://DEIN-NAME.github.io/REPO-NAME/` erreichbar.
+4. Nach ein bis zwei Minuten ist die Seite unter `[https://DEIN-NAME.github.io/REPO-NAME/](https://fabiocplr.github.io/KG-Papers-in-PM/)` erreichbar.
 
 Falls der Commit-Schritt mit „Permission denied" scheitert: **Settings → Actions → General → Workflow permissions → Read and write permissions** aktivieren.
 
