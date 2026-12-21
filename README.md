@@ -1,8 +1,10 @@
 KI-generiert!
 
-# Process-Mining-Paper des Tages
+# Knowledge Graphs & Ontologien im Process Mining
 
-Ein GitHub-Actions-Workflow holt täglich neue Paper zu Process Mining von arXiv, speichert sie in `data/papers.json`, aktualisiert diese README und veröffentlicht eine kleine Suchseite über GitHub Pages.
+Ein GitHub-Actions-Workflow holt täglich neue Paper zu Knowledge Graphs und Ontologien (mit Schwerpunkt Process Mining und Business Process Management) von arXiv, ordnet sie Themen zu, speichert sie in `data/papers.json`, aktualisiert diese README und veröffentlicht eine kleine Suchseite über GitHub Pages.
+
+**Relevanzfilter:** Behalten wird nur, was in Titel oder Abstract zu *Knowledge Graph* oder *Ontologie* passt. Die Themen (Knowledge Graph, Ontologie, LLM, Process Mining, Literatur & SLR) werden per Stichwortliste erkannt und auf der Seite als Filter angeboten.
 
 ## Neueste Paper
 
@@ -33,6 +35,7 @@ Falls der Commit-Schritt mit „Permission denied" scheitert: **Settings → Act
 - **Suchbegriffe:** `config.json`. Die Syntax ist die der [arXiv-API](https://info.arxiv.org/help/api/user-manual.html#query_details), z. B. `all:"process mining" AND cat:cs.DB`.
 - **Uhrzeit:** `cron` in `.github/workflows/daily.yml` (die Zeit ist UTC).
 - **Menge beim ersten Lauf:** `max_results_per_query` in `config.json`.
+- **Themen und Filter:** `topics` in `config.json` sind Stichwortlisten (ganze Wörter, mit `*` am Ende gilt der Wortanfang, also `ontolog*` findet „ontology“ und „ontologies“). `require_topics` legt fest, welche Themen ein Paper mindestens haben muss. Leer lassen (`[]`), um alles zu behalten. Paper, die nach einer Änderung nicht mehr passen, fliegen beim nächsten Lauf aus `data/papers.json` (die Git-Historie behält sie).
 
 ## Lokal testen
 

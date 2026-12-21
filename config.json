@@ -1,10 +1,42 @@
 {
-  "max_results_per_query": 50,
+  "max_results_per_query": 100,
   "queries": [
-    "all:\"process mining\"",
-    "all:\"predictive process monitoring\"",
-    "all:\"conformance checking\"",
-    "all:\"event log\" AND all:\"knowledge graph\"",
-    "all:\"object-centric\" AND all:\"event log\""
-  ]
+    "all:\"knowledge graph\" AND all:\"process mining\"",
+    "all:\"ontology\" AND all:\"process mining\"",
+    "all:\"knowledge graph\" AND all:\"event log\"",
+    "all:\"ontology\" AND all:\"event log\"",
+    "all:\"knowledge graph\" AND all:\"business process\"",
+    "all:\"ontology\" AND all:\"business process\"",
+    "all:\"semantic\" AND all:\"process mining\"",
+    "all:\"object-centric\" AND all:\"knowledge graph\"",
+    "all:\"graph database\" AND all:\"process mining\"",
+    "all:\"large language model\" AND all:\"knowledge graph\" AND all:\"process\"",
+    "all:\"knowledge graph\" AND all:\"literature review\"",
+    "all:\"scholarly knowledge graph\""
+  ],
+  "require_topics": ["Knowledge Graph", "Ontologie"],
+  "topics": {
+    "Knowledge Graph": [
+      "knowledge graph*", "kg", "kgs", "property graph*", "graph database*",
+      "neo4j", "rdf", "sparql", "linked data", "triple store*", "graphrag", "graph rag"
+    ],
+    "Ontologie": [
+      "ontolog*", "owl", "semantic web", "description logic*",
+      "controlled vocabular*", "semantic annotation*"
+    ],
+    "LLM": [
+      "large language model*", "llm*", "language model*", "retrieval augmented",
+      "rag", "generative ai", "gpt*", "foundation model*"
+    ],
+    "Process Mining": [
+      "process mining", "event log*", "predictive process monitoring",
+      "conformance checking", "process discovery", "business process*",
+      "object centric", "ocel", "process model*", "bpmn"
+    ],
+    "Literatur & SLR": [
+      "systematic literature review*", "literature review*", "systematic review*",
+      "systematic mapping", "scholarly", "bibliometric*", "scientometric*",
+      "citation graph*", "citation network*", "orkg", "research knowledge graph*"
+    ]
+  }
 }

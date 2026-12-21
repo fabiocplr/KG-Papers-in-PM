@@ -52,7 +52,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nichts Neues, kein Commit."
           else
-            git commit -m "Neue Paper: ${{ steps.fetch.outputs.new_count }} ($(date -u +%F))"
+            git commit -m "Paper-Update: ${{ steps.fetch.outputs.new_count }} neu, ${{ steps.fetch.outputs.removed_count }} aussortiert ($(date -u +%F))"
             git pull --rebase origin "$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi

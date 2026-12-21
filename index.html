@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Process-Mining-Paper des Tages</title>
+<title>Knowledge Graphs &amp; Ontologien im Process Mining</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -53,9 +53,10 @@
   .card h3 a:hover { color: var(--accent); text-decoration: underline; }
   .featured { border-color: var(--accent); padding: 20px 22px; margin-bottom: 8px; }
   .featured h3 { font-size: 1.3rem; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: .82rem; color: var(--muted); }
   .badge { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 9px; font-weight: 600; }
   .badge.new { background: var(--new-soft); color: var(--new); }
+  .tag { border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; font-size: .78rem; }
   .authors { color: var(--muted); font-size: .9rem; margin: 0; }
   details { margin-top: 10px; }
   summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
@@ -63,7 +64,12 @@
   .links { margin-top: 10px; display: flex; gap: 14px; font-size: .88rem; }
   .links a { color: var(--accent); }
   .links a:hover { text-decoration: underline; }
-  .tools { display: flex; gap: 10px; margin: 24px 0 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
+  .chip { padding: 5px 12px; font-size: .88rem; border-radius: 999px; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .chip[aria-pressed="true"]:hover { color: var(--bg); }
+  .chip .n { opacity: .65; margin-left: 4px; }
+  .tools { display: flex; gap: 10px; margin: 0 0 14px; }
   input[type=search] {
     flex: 1; padding: 10px 14px; font: inherit; color: var(--text);
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -84,10 +90,12 @@
 </head>
 <body>
 <main>
-  <h1>Process-Mining-Paper des Tages</h1>
+  <h1>Knowledge Graphs &amp; Ontologien im Process Mining</h1>
   <p class="sub" id="sub">Lade Daten …</p>
 
   <div id="featured"></div>
+
+  <div class="chips" id="chips" role="group" aria-label="Nach Thema filtern"></div>
 
   <div class="tools">
     <input type="search" id="q" placeholder="Suchen in Titel, Autoren, Abstract …" aria-label="Suche">
@@ -98,7 +106,7 @@
   <button id="more" type="button" hidden>Mehr anzeigen</button>
 
   <footer>
-    Daten von arXiv, täglich per GitHub Actions aktualisiert.
+    Daten von arXiv, täglich per GitHub Actions aktualisiert und nach Themen gefiltert.
     Thank you to arXiv for use of its open access interoperability.
   </footer>
 </main>
@@ -107,7 +115,8 @@
 (() => {
   const PAGE_SIZE = 20;
   const NEW_DAYS = 7;
-  const state = { all: [], filtered: [], shown: 0 };
+  const TOPIC_ORDER = ["Knowledge Graph", "Ontologie", "LLM", "Process Mining", "Literatur & SLR"];
+  const state = { all: [], filtered: [], rest: [], featured: null, label: "", topic: null, shown: 0 };
   const $ = (id) => document.getElementById(id);
 
   // Elemente werden nur über textContent befüllt, damit fremde Daten nie als HTML interpretiert werden.
@@ -136,6 +145,7 @@
     if (p.category) meta.append(el("span", { class: "badge", text: p.category }));
     if (isNew(p)) meta.append(el("span", { class: "badge new", text: "neu" }));
     meta.append(el("span", { text: fmtDate(p.published) }));
+    for (const t of p.topics || []) meta.append(el("span", { class: "tag", text: t }));
 
     const title = el("h3", {}, el("a", { href: safeUrl(p.url), target: "_blank", rel: "noopener", text: p.title }));
     const details = el("details", {}, el("summary", { text: "Abstract" }), el("p", { text: p.summary }));
@@ -148,20 +158,39 @@
       meta, title, el("p", { class: "authors", text: authorsLine(p) }), details, links);
   }
 
-  function showFeatured(p) {
+  function showFeatured() {
     const box = $("featured");
     box.replaceChildren();
-    if (!p) return;
-    box.append(el("p", { class: "label", text: "Neuestes Paper" }), card(p, true));
+    if (!state.featured) return;
+    box.append(el("p", { class: "label", text: state.label }), card(state.featured, true));
+  }
+
+  function renderChips() {
+    const counts = new Map();
+    for (const p of state.all) for (const t of p.topics || []) counts.set(t, (counts.get(t) || 0) + 1);
+    const names = [...counts.keys()].sort((a, b) => {
+      const ia = TOPIC_ORDER.indexOf(a), ib = TOPIC_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+    });
+    const box = $("chips");
+    box.replaceChildren();
+    const make = (name, count, value) => {
+      const b = el("button", { type: "button", class: "chip", "aria-pressed": String(state.topic === value) },
+        name, el("span", { class: "n", text: String(count) }));
+      b.addEventListener("click", () => { state.topic = (state.topic === value ? null : value); renderChips(); applyFilter(); });
+      return b;
+    };
+    box.append(make("Alle", state.all.length, null));
+    for (const n of names) box.append(make(n, counts.get(n), n));
   }
 
   function renderList(reset) {
     const list = $("list");
     if (reset) { list.replaceChildren(); state.shown = 0; }
-    const next = state.filtered.slice(state.shown, state.shown + PAGE_SIZE);
+    const next = state.rest.slice(state.shown, state.shown + PAGE_SIZE);
     for (const p of next) list.append(card(p));
     state.shown += next.length;
-    $("more").hidden = state.shown >= state.filtered.length;
+    $("more").hidden = state.shown >= state.rest.length;
     if (reset && !state.filtered.length) {
       list.append(el("p", { class: "state", text: state.all.length ? "Keine Treffer." : "Noch keine Paper geladen. Starte den Workflow einmal manuell im Actions-Tab." }));
     }
@@ -170,9 +199,14 @@
   function applyFilter() {
     const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
     state.filtered = state.all.filter((p) => {
+      if (state.topic && !(p.topics || []).includes(state.topic)) return false;
       const hay = `${p.title} ${(p.authors || []).join(" ")} ${p.summary}`.toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
+    state.featured = state.filtered[0] || null;
+    state.rest = state.filtered.slice(1);
+    state.label = terms.length ? "Neuester Treffer" : state.topic ? `Neuestes Paper · ${state.topic}` : "Neuestes Paper";
+    showFeatured();
     renderList(true);
   }
 
@@ -189,16 +223,21 @@
     $("sub").textContent = state.all.length
       ? `${state.all.length} Paper aus arXiv${lastSeen ? ", zuletzt aktualisiert am " + fmtDate(lastSeen) : ""}`
       : "Noch keine Daten.";
-    showFeatured(state.all[0]);
+    renderChips();
     applyFilter();
   }
 
   $("q").addEventListener("input", applyFilter);
   $("more").addEventListener("click", () => renderList(false));
   $("random").addEventListener("click", () => {
-    if (!state.all.length) return;
-    showFeatured(state.all[Math.floor(Math.random() * state.all.length)]);
-    $("featured").firstChild.textContent = "Zufälliges Paper";
+    const pool = state.filtered.length ? state.filtered : state.all;
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    state.featured = pick;
+    state.rest = state.filtered.filter((p) => p !== pick);
+    state.label = "Zufälliges Paper";
+    showFeatured();
+    renderList(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
