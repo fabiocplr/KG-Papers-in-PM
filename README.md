@@ -7,7 +7,16 @@ Ein GitHub-Actions-Workflow holt täglich neue Paper zu Process Mining von arXiv
 ## Neueste Paper
 
 <!-- PAPERS:START -->
-_Noch keine Paper geladen. Der Workflow füllt diese Liste automatisch._
+- **[CAUSA: Tracing Uncertainty Requirements to Source Revisions in Multi-Model Architectures](https://arxiv.org/abs/2612.28661)** – Johannes Mäkelburg, Maribel Acosta (2026-12-17)
+- **[GlassVM: Negotiated and Bounded Experimental Evidence for Heterogeneous Virtual Machines](https://arxiv.org/abs/2612.20952)** – Simone Cirillo (2026-12-13)
+- **[Data-Aware Inductive Miner (Extended Version)](https://arxiv.org/abs/2612.11704)** – Margarida Ferreira, Inês Lynce, Ruben Martins et al. (2026-12-07)
+- **[DecisionDiff: Versioned Change Control for AI-Influenced Conference Decisions](https://arxiv.org/abs/2612.06879)** – Md Manjurul Ahsan, Nishat Sarker, Azmine Toushik Wasi et al. (2026-12-04)
+- **[Creating Synthetic Event Logs With Business Process Simulations](https://arxiv.org/abs/2612.02218)** – Nicholas Saloufakos, Karla Giacinti Mora, Christian Muise et al. (2026-12-01)
+- **[Knowledge Graph-Guided Temporal Behavior Interpretation with a Local LLM Agent in Smart Homes](https://arxiv.org/abs/2611.35363)** – Tianle Hu, Hong Chen, Yenjou Wang (2026-11-26)
+- **[Collaborative Language Models for Semantic IoT Data Processing: Validation through Zero-Shot Human Activity Recognition](https://arxiv.org/abs/2611.33411)** – Mohsen Shirali, Kean Ooi, Anna Knab et al. (2026-11-24)
+- **[On the Creation of Object-Centric Event Logs from Patient Journeys](https://arxiv.org/abs/2611.33074)** – Saimir Bala, Neven Borak, Maximilian König et al. (2026-11-24)
+- **[Leveraging Fast Healthcare Interoperability Resources (FHIR) for the Exchange of Wearable Inertial Sensor Data: Design and Development Study](https://arxiv.org/abs/2611.30956)** – Gabriela Ciortuz, Joshua Wiedekopf, Hannes Ulrich et al. (2026-11-23)
+- **[Predicting Process-Level Behavior: A Benchmarking Study](https://arxiv.org/abs/2611.24425)** – Michael Grohs, Lukas Kirchdorfer, Jana-Rebecca Rehse (2026-11-18)
 <!-- PAPERS:END -->
 
 ## Einrichten
