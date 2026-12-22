@@ -23,11 +23,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-and-deploy:
+  # Job 1: Paper holen, committen, Seite bauen und als Artefakt hochladen
+  update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +66,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  # Job 2: Veröffentlichen. Das läuft bewusst als eigener Job (wie in GitHubs Standardvorlage),
+  # damit zwischen Upload und Abfrage des Artefakts etwas Zeit liegt. Sonst findet
+  # deploy-pages das frisch hochgeladene Artefakt manchmal nicht ("Found 0 artifact(s)").
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Kurz warten, bis GitHub das Artefakt listet
+        run: sleep 20
 
       - name: Auf GitHub Pages veröffentlichen
         id: deployment
