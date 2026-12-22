@@ -26,16 +26,9 @@ Ein GitHub-Actions-Workflow holt täglich neue Paper zu Knowledge Graphs und Ont
 1. Neues **öffentliches** Repo auf GitHub anlegen und alle Dateien aus diesem Ordner hochladen (Branch `main`).
 2. Im Repo unter **Settings → Pages → Build and deployment → Source** den Eintrag **GitHub Actions** wählen.
 3. Im Tab **Actions** den Workflow **Daily paper digest** öffnen und **Run workflow** drücken. Der erste Lauf holt bis zu 50 Paper pro Suchanfrage.
-4. Nach ein bis zwei Minuten ist die Seite unter [fabiocplr.github.io/KG-Papers-in-PM](https://fabiocplr.github.io/KG-Papers-in-PM/) erreichbar.
+4. Nach ein bis zwei Minuten ist die Seite unter `[https://DEIN-NAME.github.io/REPO-NAME/](https://fabiocplr.github.io/KG-Papers-in-PM/)` erreichbar.
 
 Falls der Commit-Schritt mit „Permission denied" scheitert: **Settings → Actions → General → Workflow permissions → Read and write permissions** aktivieren.
-
-## Fehlersuche
-
-- **Im Tab Actions steht „Get started with GitHub Actions":** GitHub findet keine Workflow-Datei. Sie muss genau unter `.github/workflows/daily.yml` liegen. Ordner mit einem Punkt am Anfang werden beim Hochladen im Browser oft übersehen oder ohne Punkt angelegt (`github` statt `.github`). Abhilfe: auf GitHub über **Add file → Create new file** die Datei mit dem Pfad `.github/workflows/daily.yml` anlegen.
-- **Deploy-Schritt meldet „Found 0 artifact(s)" oder „No artifacts named github-pages":** Das ist ein Timing-Problem auf GitHub-Seite direkt nach dem Hochladen. Deshalb ist der Workflow in zwei Jobs aufgeteilt (Bauen und Hochladen, danach Veröffentlichen mit kurzer Wartezeit).
-- **Fehlgeschlagenen Lauf wiederholen:** Am sichersten ist im Tab Actions **Run workflow**, das startet einen frischen Lauf. Ein „Re-run" lädt das Artefakt `github-pages` unter Umständen ein zweites Mal hoch, und der Deploy bricht dann mit „Multiple artifacts named github-pages" ab.
-- **An manchen Tagen gibt es keinen Commit:** Das ist Absicht. Es wird nur committet, wenn arXiv neue passende Paper liefert, bei den aktuellen Filtern an etwa zwei Tagen pro Woche.
 
 ## Anpassen
 
