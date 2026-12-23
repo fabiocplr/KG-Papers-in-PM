@@ -1,6 +1,54 @@
 {
   "papers": [
     {
+      "id": "2612.36815",
+      "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+      "authors": [
+        "Yu Wang",
+        "Bowen Qin",
+        "Xinle Wu",
+        "Yao Lu",
+        "Jiaheng Lu"
+      ],
+      "summary": "Long-running AI agents and large language model (LLM) based systems require persistent, evolving memory that spans sessions and interactions over time. This tutorial proposes and reviews the current long-term memory systems as a workload for multiple database systems (i.e. polyglot persistence systems). In particular, we propose to handle the storage and processing of long-term memories with five database paradigms, including knowledge graph databases, multi-model databases, spatiotemporal databases, probabilistic databases, and streaming databases. There are six tasks for long-term memory management, including consolidation, indexing, updating, compression, forgetting and retrieval. We discuss how to solve these six challenges of long-term memory with the five database systems. This tutorial will demonstrate two systems to show how to develop a polyglot database system to implement long-term memory. The tutorial targets researchers and practitioners who are interested in the synergy between AI agent memory and data management.",
+      "published": "2026-12-22T11:23:39Z",
+      "category": "cs.DB",
+      "url": "https://arxiv.org/abs/2612.36815",
+      "pdf": "https://arxiv.org/pdf/2612.36815v1",
+      "queries": [
+        "all:\"large language model\" AND all:\"knowledge graph\" AND all:\"process\""
+      ],
+      "first_seen": "2026-12-23",
+      "topics": [
+        "Knowledge Graph",
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.36676",
+      "title": "GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings",
+      "authors": [
+        "Zahra Bayramli",
+        "Elvin Mammadov",
+        "Ilhama Novruzova",
+        "Kamila Aliyeva",
+        "Mirakram Aghalarov"
+      ],
+      "summary": "Domain-specific chatbot applications have gained popularity since Retrieval-Augmented Generation (RAG) has enabled effective question answering over proprietary corpora. However, standard RAG struggles with queries requiring structured knowledge retrieval, such as traversing equipment hierarchies, identifying asset connections, or aggregating specifications across process streams. We present GubRAG, a hierarchical retrieval architecture that integrates a domain-specific knowledge graph as both a structured retrieval source and a search filter. We compare static and dynamic agentic workflows across four open-weight large language models. On GuBench, a benchmark of expert-validated question-answer pairs spanning five query categories, GubRAG achieves 91.7% overall accuracy with hierarchical hybrid retrieval contributing 23.4 percentage points on top of knowledge graph-integrated RAG. We additionally contribute a lightweight document processing pipeline with customized table extraction at significantly lower computational overhead. Our findings highlight that bridging structured knowledge graphs with RAG is highly beneficial for engineer-facing question answering in process industry settings.",
+      "published": "2026-12-22T09:55:00Z",
+      "category": "cs.AI",
+      "url": "https://arxiv.org/abs/2612.36676",
+      "pdf": "https://arxiv.org/pdf/2612.36676v1",
+      "queries": [
+        "all:\"large language model\" AND all:\"knowledge graph\" AND all:\"process\""
+      ],
+      "first_seen": "2026-12-23",
+      "topics": [
+        "Knowledge Graph",
+        "LLM"
+      ]
+    },
+    {
       "id": "2612.28370",
       "title": "Enhancing 3D Medical MLLM via Reverse Chain-of-Thought Reasoning",
       "authors": [
