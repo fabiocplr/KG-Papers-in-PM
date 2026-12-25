@@ -9,6 +9,7 @@ Ein GitHub-Actions-Workflow holt täglich neue Paper zu Knowledge Graphs und Ont
 ## Neueste Paper
 
 <!-- PAPERS:START -->
+- **[Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design](https://arxiv.org/abs/2612.40937)** – Jinsu Ra, Sunwoong Yang, Namwoo Kang (2026-12-24) · _Knowledge Graph, LLM_
 - **[Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers](https://arxiv.org/abs/2612.36815)** – Yu Wang, Bowen Qin, Xinle Wu et al. (2026-12-22) · _Knowledge Graph, LLM_
 - **[GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings](https://arxiv.org/abs/2612.36676)** – Zahra Bayramli, Elvin Mammadov, Ilhama Novruzova et al. (2026-12-22) · _Knowledge Graph, LLM_
 - **[Enhancing 3D Medical MLLM via Reverse Chain-of-Thought Reasoning](https://arxiv.org/abs/2612.28370)** – Weiwei Cao, Jianqin Liu, Shiyuan Ma et al. (2026-12-17) · _Knowledge Graph, LLM_
@@ -18,7 +19,6 @@ Ein GitHub-Actions-Workflow holt täglich neue Paper zu Knowledge Graphs und Ont
 - **[Hybridizing Large Language Models and Ontologies for the Automated Generation of XR Learning Scenarios](https://arxiv.org/abs/2612.01304)** – Gabrielle Caneval, Alex Gabriel (2026-12-01) · _Knowledge Graph, Ontologie, LLM_
 - **[Knowledge Graph-Guided Temporal Behavior Interpretation with a Local LLM Agent in Smart Homes](https://arxiv.org/abs/2611.35363)** – Tianle Hu, Hong Chen, Yenjou Wang (2026-11-26) · _Knowledge Graph, LLM, Process Mining_
 - **[AeroPoint: Agentic AI for Intent-Driven Point Cloud Inspection in UAV-Edge Systems](https://arxiv.org/abs/2611.31671)** – Reza Farahani, Zoha Azimi, Naser Hossein Motlagh et al. (2026-11-23) · _Knowledge Graph, LLM_
-- **[Coherence by Construction: Synthesizing CTI Knowledge Graphs and the Formal Limits of Coherence Validation](https://arxiv.org/abs/2611.26717)** – Tanzimul Alam Fahim, Mohammad Arif Hossain (2026-11-19) · _Knowledge Graph, LLM_
 <!-- PAPERS:END -->
 
 ## Einrichten
